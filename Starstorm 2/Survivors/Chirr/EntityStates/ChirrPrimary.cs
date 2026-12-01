@@ -86,7 +86,8 @@ namespace EntityStates.SS2UStates.Chirr
 
             if (base.isAuthority)
             {
-                Ray aimRay = base.GetAimRay();
+                InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+                Ray aimRay = aimRayInfo.ray;
 
                 ProjectileManager.instance.FireProjectile(projectilePrefab,
                     aimRay.origin, Util.QuaternionSafeLookRotation(aimRay.direction),

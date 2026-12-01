@@ -229,7 +229,7 @@ namespace Starstorm2Unofficial.Cores.NemesisInvasion
         private static void AttemptTargetPlayer(On.RoR2.CharacterAI.BaseAI.orig_UpdateTargets orig, BaseAI self)
         {
             orig(self);
-            if (self.body && self.body.teamComponent && (self.body.inventory && self.body.inventory.GetItemCount(NemesisMarkerItem) > 0) && (prioritizePlayersList.Contains(self.body.bodyIndex)))
+            if (self.body && self.body.teamComponent && (self.body.inventory && self.body.inventory.GetItemCountEffective(NemesisMarkerItem) > 0) && (prioritizePlayersList.Contains(self.body.bodyIndex)))
             {
                 if (self.currentEnemy != null
                 && self.currentEnemy.characterBody
@@ -345,6 +345,11 @@ namespace Starstorm2Unofficial.Cores.NemesisInvasion
                 effectInstance = GameObject.Instantiate(effectPrefab, body.corePosition, Quaternion.identity, body.transform);
                 effectInstance.transform.localPosition = Vector3.zero;
                 effectInstance.transform.localScale = Vector3.one * 4f;
+            }
+
+            if (body.inventory && body.inventory.GetItemCountPermanent(RoR2Content.Items.TeleportWhenOob) <= 0)
+            {
+                body.inventory.GiveItemPermanent(RoR2Content.Items.TeleportWhenOob);
             }
 
             NemStartActions?.Invoke(this, body);

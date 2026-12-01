@@ -17,8 +17,8 @@ namespace EntityStates.SS2UStates.Nucleator.Primary
             base.OnEnter();
             this.duration = baseDuration;// this.attackSpeedStat;
             this.damageStat *= this.attackSpeedStat;
-
-            Ray aimRay = base.GetAimRay();
+            InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+            Ray aimRay = aimRayInfo.ray;
             base.StartAimMode(aimRay, 2f, false);
 
             //Util.PlaySound("SS2UNucleatorSkill1", base.gameObject);

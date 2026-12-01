@@ -58,8 +58,9 @@ namespace EntityStates.SS2UStates.Pyro
 			{
 				base.characterBody.SetAimTimer(2f);
 			}
-			Ray aimRay = base.GetAimRay();
-			if (base.isAuthority)
+            InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+            Ray aimRay = aimRayInfo.ray;
+            if (base.isAuthority)
 			{
 				bool shouldBurn = heatController && heatController.IsHighHeat() && flameController && flameController.CheckBurn();
 

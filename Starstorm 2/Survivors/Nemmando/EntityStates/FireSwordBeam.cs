@@ -98,8 +98,8 @@ namespace EntityStates.SS2UStates.Nemmando
                 if (base.isAuthority)
                 {
                     float damage = this.damageCoefficient * this.damageStat;
-
-                    Ray aimRay = base.GetAimRay();
+                    InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+                    Ray aimRay = aimRayInfo.ray;
 
                     ProjectileManager.instance.FireProjectile(FireSwordBeam.projectilePrefab, aimRay.origin, Util.QuaternionSafeLookRotation(aimRay.direction), base.gameObject, damage, 0f, base.RollCrit(), DamageColorIndex.Default, null, this.projectileSpeed);
                 }

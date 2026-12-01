@@ -70,8 +70,8 @@ namespace EntityStates.SS2UStates.Chirr
                 this.attack.damageType.damageSource = DamageSource.Secondary;
                 this.attack.AddModdedDamageType(DamageTypeCore.ModdedDamageTypes.ScaleForceToMass);
                 this.attack.AddModdedDamageType(DamageTypeCore.ModdedDamageTypes.ResetVictimForce);
-
-                Ray aimRay = base.GetAimRay();
+                InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+                Ray aimRay = aimRayInfo.ray;
                 attackDirection = aimRay.direction;
 
                 attackDirectionFlat = attackDirection;
@@ -91,7 +91,8 @@ namespace EntityStates.SS2UStates.Chirr
             base.FixedUpdate();
             if (!this.hasFired && this.stopwatch < momentumStartTime)
             {
-                Ray aimRay = base.GetAimRay();
+                InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+                Ray aimRay = aimRayInfo.ray;
                 attackDirection = aimRay.direction;
 
                 attackDirectionFlat = attackDirection;

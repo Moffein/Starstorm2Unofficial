@@ -80,7 +80,8 @@ namespace EntityStates.SS2UStates.Cyborg
                 this.hasFired = true;
 
                 base.characterBody.AddSpreadBloom(0.75f);
-                Ray aimRay = base.GetAimRay();
+                InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+                Ray aimRay = aimRayInfo.ray;
                 EffectManager.SimpleMuzzleFlash(Commando.CommandoWeapon.FirePistol2.muzzleEffectPrefab, base.gameObject, this.muzzleString, false);
 
                 if (base.isAuthority)

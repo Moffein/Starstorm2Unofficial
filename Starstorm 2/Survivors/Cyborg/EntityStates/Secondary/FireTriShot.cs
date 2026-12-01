@@ -72,7 +72,8 @@ namespace EntityStates.SS2UStates.Cyborg.Secondary
 
         private void FireLaser()
         {
-            Ray aimRay = base.GetAimRay();
+            InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+            Ray aimRay = aimRayInfo.ray;
             EffectManager.SimpleMuzzleFlash(muzzleflashEffectPrefab, base.gameObject, this.muzzleString, false);
             Util.PlaySound("SS2UCyborgSecondary", base.gameObject);
 

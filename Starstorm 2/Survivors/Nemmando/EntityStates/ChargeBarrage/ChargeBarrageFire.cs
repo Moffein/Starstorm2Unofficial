@@ -59,7 +59,8 @@ namespace EntityStates.SS2UStates.Nemmando
 
         private void FireBullet()
         {
-            Ray aimRay = base.GetAimRay();
+            InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+            Ray aimRay = aimRayInfo.ray;
             string muzzleName = "Muzzle";
 
             EffectManager.SimpleMuzzleFlash(EntityStates.Commando.CommandoWeapon.FireBarrage.effectPrefab, base.gameObject, muzzleName, false);

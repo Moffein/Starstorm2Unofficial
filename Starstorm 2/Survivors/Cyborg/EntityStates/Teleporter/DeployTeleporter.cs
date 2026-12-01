@@ -46,7 +46,8 @@ namespace EntityStates.SS2UStates.Cyborg.Special
             Util.PlaySound("SS2UCyborgSpecialPlace", base.gameObject);
             if (base.isAuthority)
             {
-                Ray aimRay = base.GetAimRay();
+                InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+                Ray aimRay = aimRayInfo.ray;
                 FireProjectileInfo fireProjectileInfo = new FireProjectileInfo
                 {
                     crit = false,

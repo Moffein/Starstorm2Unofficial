@@ -87,8 +87,8 @@ namespace EntityStates.SS2UStates.Cyborg.ChargeRifle
 
                 GameObject tracer = perfectCharge ? FireBeam.perfectTracerEffectPrefab : FireBeam.tracerEffectPrefab;
                 if (CyborgCore.IsColossusSkin(base.characterBody) && tracerEffectColossusPrefab && perfectTracerEffectColossusPrefab) tracer = perfectCharge ? FireBeam.perfectTracerEffectColossusPrefab : FireBeam.tracerEffectColossusPrefab;
-
-                Ray r = base.GetAimRay();
+                InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+                Ray r = aimRayInfo.ray;
                 BulletAttack bullet = new BulletAttack
                 {
                     aimVector = r.direction,

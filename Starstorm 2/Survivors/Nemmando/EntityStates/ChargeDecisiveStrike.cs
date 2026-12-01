@@ -144,7 +144,8 @@ namespace EntityStates.SS2UStates.Nemmando
 
                         if (base.isAuthority)
                         {
-                            var aimRay = this.GetAimRay();
+                            InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+                            Ray aimRay = aimRayInfo.ray;
                             new BulletAttack
                             {
                                 owner = base.gameObject,

@@ -28,7 +28,9 @@ namespace EntityStates.SS2UStates.Pyro
 
             Util.PlaySound(Airblast.attackSoundString, base.gameObject);
 
-            this.aimRay = base.GetAimRay();
+            InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+            aimRay = aimRayInfo.ray;
+
             this.childLocator = base.GetModelTransform().GetComponent<ChildLocator>();
 
             base.StartAimMode(aimRay, 2f, false);
@@ -70,7 +72,8 @@ namespace EntityStates.SS2UStates.Pyro
             {
                 return;
             }
-            Ray aimRay = base.GetAimRay();
+            InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+            Ray aimRay = aimRayInfo.ray;
 
             int projectilesReflected = 0;
             Collider[] array = Physics.OverlapBox(base.transform.position + aimRay.direction * Airblast.hitboxOffset, Airblast.hitboxDimensions, Quaternion.LookRotation(aimRay.direction, Vector3.up), LayerIndex.projectile.mask);

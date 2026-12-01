@@ -26,8 +26,8 @@ namespace EntityStates.SS2UStates.Nucleator.Secondary
             this.damageStat *= this.attackSpeedStat;
 
             Util.PlaySound("Play_acrid_shift_land", base.gameObject);
-
-            Ray aimRay = base.GetAimRay();
+            InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+            Ray aimRay = aimRayInfo.ray;
             if (coneEffectPrefab)
             {
                 //EffectManager.SimpleMuzzleFlash(muzzleflashEffectPrefab, base.gameObject, "MuzzleR", false);

@@ -107,7 +107,8 @@ namespace EntityStates.SS2UStates.Cyborg.Jetpack
 
             if (base.isAuthority)
             {
-                Ray aimRay = base.GetAimRay();
+                InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+                Ray aimRay = aimRayInfo.ray;
                 if (this.hitPauseTimer <= 0f && this.inHitPause)
                 {
                     base.ConsumeHitStopCachedState(this.hitStopCachedState, base.characterMotor, this.animator);

@@ -802,7 +802,6 @@ namespace Starstorm2Unofficial.Survivors.Nemmando
         #region Hooks
         internal override void Hook()
         {
-            On.RoR2.MapZone.TryZoneStart += MapZone_TryZoneStart;
             On.RoR2.HealthComponent.Suicide += HealthComponent_Suicide;
             On.EntityStates.GlobalSkills.LunarDetonator.Detonate.OnEnter += PlayRuinAnimation;
         }
@@ -818,33 +817,6 @@ namespace Starstorm2Unofficial.Survivors.Nemmando
 
                 EffectManager.SimpleMuzzleFlash(LegacyResourcesAPI.Load<GameObject>("Prefabs/Effects/MuzzleFlashes/MuzzleflashLunarNeedle"), self.gameObject, "Head", false);
             }
-        }
-
-        private void MapZone_TryZoneStart(On.RoR2.MapZone.orig_TryZoneStart orig, MapZone self, Collider other)
-        {
-            if (other.gameObject)
-            {
-                CharacterBody body = other.GetComponent<CharacterBody>();
-                if (body)
-                {
-                    if (body.bodyIndex == NemmandoCore.bodyIndex)
-                    {
-                        var teamComponent = body.teamComponent;
-                        if (teamComponent)
-                        {
-                            if (teamComponent.teamIndex != TeamIndex.Player)
-                            {
-                                TeamIndex origIndex = teamComponent.teamIndex;
-                                teamComponent.teamIndex = TeamIndex.Player;
-                                orig(self, other);
-                                teamComponent.teamIndex = origIndex;
-                                return;
-                            }
-                        }
-                    }
-                }
-            }
-            orig(self, other);
         }
 
         private void HealthComponent_Suicide(On.RoR2.HealthComponent.orig_Suicide orig, HealthComponent self, GameObject killerOverride, GameObject inflictorOverride, DamageTypeCombo damageType)

@@ -1,3 +1,7 @@
+`0.26.2`
+
+- DLC4 patch fix.
+
 `0.26.1`
 
 - Attempted to fix Cyborg Shock Core collisions.

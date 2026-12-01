@@ -12,8 +12,8 @@ namespace EntityStates.SS2UStates.Pyro
         {
             base.OnEnter();
             this.duration = Flaregun.baseDuration / this.attackSpeedStat;
-
-            Ray aimRay = base.GetAimRay();
+            InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+            Ray aimRay = aimRayInfo.ray;
             base.StartAimMode(aimRay, 2f, false);
             Util.PlaySound("Play_bandit_M2_shot", base.gameObject);
             EffectManager.SimpleMuzzleFlash(muzzleflashEffectPrefab, base.gameObject, "Muzzle", false);
