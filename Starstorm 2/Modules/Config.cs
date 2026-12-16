@@ -64,6 +64,11 @@ namespace Starstorm2Unofficial.Modules
                             true,
                             "Enable Survariants compat. Nemesis characters will be variants of their original character, and duplicated SS2 Official characters will be variants of those characters if they are enabled.").Value;
 
+            LookingGlassCompat.enabled = StarstormPlugin.instance.Config.Bind("Starstorm 2 :: Compatibility",
+                            "LookingGlass",
+                            true,
+                            "Show item and equipment stats in LookingGlass (if installed).").Value;
+
             EnableUnlockAll = StarstormPlugin.instance.Config.Bind("Starstorm 2 :: Unlock All",
                             "Unlock Gameplay",
                             false,

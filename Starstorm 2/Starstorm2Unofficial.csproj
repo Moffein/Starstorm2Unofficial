@@ -83,6 +83,7 @@
     <Compile Include="Cores\NemesisInvasion\Components\NemesisInvasionManager.cs" />
     <Compile Include="Cores\NemesisInvasion\NemesisInvasionCore.cs" />
     <Compile Include="IgnoreSprintCrosshair.cs" />
+    <Compile Include="LookingGlassCompat.cs" />
     <Compile Include="ModCompat.cs" />
     <Compile Include="Modules\Achievements\AchievementHider.cs" />
     <Compile Include="Modules\BazaarChecker.cs" />
@@ -394,6 +395,10 @@
     </Reference>
     <Reference Include="LegacyResourcesAPI">
       <HintPath>libs\LegacyResourcesAPI.dll</HintPath>
+    </Reference>
+    <Reference Include="LookingGlass">
+      <HintPath>libs\SoftDependencies\LookingGlass.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="MMHOOK_RoR2">
       <HintPath>libs\BepInEx\MMHOOK_RoR2.dll</HintPath>

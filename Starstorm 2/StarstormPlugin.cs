@@ -37,6 +37,7 @@ namespace Starstorm2Unofficial
     [BepInDependency("com.weliveinasociety.CustomEmotesAPI", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.RiskyLives.RiskyMod", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.Moffein.AdditiveExecutes", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(LookingGlassCompat.GUID, BepInDependency.DependencyFlags.SoftDependency)]
 
     [BepInDependency("com.Moffein.DefenseMatrixManager", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency(R2API.R2API.PluginGUID)]
@@ -117,6 +118,7 @@ namespace Starstorm2Unofficial
 
 
             Initialize();
+            if (LookingGlassCompat.enabled && LookingGlassCompat.IsLookingGlassInstalled) LookingGlassCompat.Init();
 
             new Modules.ContentPacks().Initialize();
 
