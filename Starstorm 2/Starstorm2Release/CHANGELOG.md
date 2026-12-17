@@ -1,3 +1,7 @@
+`0.26.3`
+
+- LookingGlass support and some startup error fixes. (Thanks Phreel!)
+
 `0.26.2`
 
 - DLC4 patch fix.
