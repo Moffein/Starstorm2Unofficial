@@ -295,7 +295,6 @@ namespace Starstorm2Unofficial.Cores
 
             { "DisplayEliteMendingAntlers", "RoR2/DLC1/EliteEarth/DisplayEliteMendingAntlers.prefab" },
 
-            { "DisplayEliteRabbitEars", "RoR2/DLC1/DisplayEliteRabbitEars.prefab" },
 
             { "DisplayAffixVoid", "RoR2/DLC1/EliteVoid/DisplayAffixVoid.prefab" },
 
@@ -306,7 +305,6 @@ namespace Starstorm2Unofficial.Cores
 
             { "DisplayGummyClone", "RoR2/DLC1/GummyClone/DisplayGummyClone.prefab" },
 
-            { "DisplayIrradiatingLaser", "RoR2/DLC1/IrradiatingLaser/DisplayIrradiatingLaser.prefab" },
 
             { "DisplayLunarPortalOnUse", "RoR2/DLC1/LunarPortalOnUse/DisplayLunarPortalOnUse.prefab" },
             { "DisplayLunarPortalOnUseFollower", "RoR2/DLC1/LunarPortalOnUse/DisplayLunarPortalOnUseFollower.prefab" },
@@ -366,7 +364,6 @@ namespace Starstorm2Unofficial.Cores
             { "DisplaySunHeadNeck", "RoR2/DLC1/LunarSun/DisplaySunHeadNeck.prefab" },
 
             //Unused
-            { "DisplayLunarWings", "RoR2/DLC1/LunarWings/DisplayLunarWings.prefab" },
 
             { "DisplayDefenseNucleus", "RoR2/DLC1/MinorConstructOnKill/DisplayDefenseNucleus.prefab" },
             { "DisplayDefenseNucleusFollower", "RoR2/DLC1/MinorConstructOnKill/DisplayDefenseNucleusFollower.prefab" },
